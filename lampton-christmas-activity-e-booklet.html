@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Lampton Elementary Cozy Christmas Quest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--red:#c8102e;--red2:#e63950;--green:#0b7a43;--green2:#12a15c;--gold:#ffb703;--gold2:#ffd60a;--sky:#7fd4ff;--deep:#0b2a5b;--ink:#17324f;--paper:#fffaf0}
+html,body{margin:0;min-height:100%}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#071d42 0%,#0d3b73 45%,#155e8a 78%,#dff6ff 130%);min-height:100dvh;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font-family:inherit;cursor:pointer;border:0;min-height:44px}
+button:focus-visible,input:focus-visible{outline:4px solid var(--gold2);outline-offset:2px}
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.flake{position:absolute;top:-4vh;color:#fff;opacity:.9;animation:fall linear infinite;text-shadow:0 0 6px #fff}
+@keyframes fall{to{transform:translateY(112vh) translateX(4vw) rotate(300deg)}}
+@media(prefers-reduced-motion:reduce){.flake{animation:none}.page{animation:none!important}.bob{animation:none!important}}
+.wrap{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:10px 12px 18px}
+.topbar{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:4px 2px 10px}
+.school{color:#fff;font-family:"Baloo 2",cursive;font-weight:800;font-size:clamp(15px,4vw,20px);line-height:1.05;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.school small{display:block;font-family:Nunito;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.lang{display:flex;background:#fff;border-radius:999px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.3);flex:none}
+.lang button{border-radius:999px;padding:8px 16px;font-weight:900;font-size:16px;background:transparent;color:var(--deep);min-width:52px}
+.lang button.on{background:var(--red);color:#fff}
+.listenTop{background:var(--gold);color:#5b3700;border-radius:999px;padding:9px 14px;font-weight:900;font-size:15px;box-shadow:0 4px 0 #b97e00;flex:none}
+.listenTop:active{transform:translateY(3px);box-shadow:0 1px 0 #b97e00}
+/* BOOK */
+.book{position:relative;margin:0 auto;width:min(94vw,580px);height:min(78dvh,740px);min-height:500px;perspective:1400px;filter:drop-shadow(0 22px 30px rgba(0,0,0,.45))}
+.book:before{content:"";position:absolute;inset:6px -7px -6px 10px;background:#f3e5c3;border-radius:10px 22px 22px 10px;box-shadow:inset 0 0 0 2px #e2cf9f}
+.page{position:absolute;inset:0;border-radius:12px 24px 24px 12px;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;background:var(--paper);box-shadow:inset 14px 0 24px rgba(90,50,0,.18),inset 0 0 0 3px rgba(255,255,255,.5)}
+.page::-webkit-scrollbar{display:none}
+.page:before{content:"";position:absolute;left:0;top:0;bottom:0;width:16px;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,0));z-index:3;pointer-events:none}
+.page.flipNext{animation:flipN .45s ease}
+.page.flipPrev{animation:flipP .45s ease}
+@keyframes flipN{0%{transform:rotateY(0)}45%{transform:rotateY(-16deg) translateX(-8px)}100%{transform:rotateY(0)}}
+@keyframes flipP{0%{transform:rotateY(0)}45%{transform:rotateY(16deg) translateX(8px)}100%{transform:rotateY(0)}}
+.pad{padding:22px 22px 26px 34px;position:relative;z-index:2}
+.cover{background:radial-gradient(circle at 50% 18%,#ff5d73 0,#d90429 46%,#9d0208 100%);color:#fff;text-align:center}
+.cover .pad{padding-top:14px}
+.cover h1{font-size:clamp(34px,9vw,50px)}
+.cover .dolphinWrap{width:min(40vw,155px)}
+.cover h1{font-size:clamp(30px,8vw,44px)}
+.logoWrap{margin:0 auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.logoWrap svg{display:block;width:100%;height:auto}
+.cover .logoWrap{width:min(43vw,162px)}
+.backPage .logoWrap{width:min(38vw,145px);margin-top:10px}
+.cover .speech{font-size:16px;padding:10px 14px;margin-bottom:12px}
+.coverBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.coverBtns .bigBtn{font-size:20px;padding:12px 22px}
+.lights{display:flex;justify-content:space-between;padding:0 2px;margin-bottom:2px}
+.lights i{width:13px;height:13px;border-radius:50%;box-shadow:0 0 12px currentColor;animation:tw 1.1s infinite alternate}
+@keyframes tw{from{opacity:.45}to{opacity:1}}
+.kicker{letter-spacing:.16em;text-transform:uppercase;font-weight:900;font-size:12px;color:var(--gold2)}
+h1{font-family:"Baloo 2",cursive;font-size:clamp(38px,10vw,58px);line-height:.98;margin:8px 0 4px;text-shadow:0 4px 0 rgba(0,0,0,.22)}
+h1 .gold{color:var(--gold2)}
+.sub{font-size:clamp(16px,4.4vw,20px);font-weight:800;margin:6px 10px 0}
+.dolphinWrap{width:min(72vw,330px);margin:4px auto 0}
+.bob{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
+.speech{background:#fff;color:var(--ink);border-radius:20px;padding:12px 16px;font-weight:800;font-size:17px;max-width:430px;margin:2px auto 14px;position:relative;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.speech:before{content:"";position:absolute;top:-12px;left:50%;transform:translateX(-50%);border:7px solid transparent;border-bottom-color:#fff;border-top:0}
+.bigBtn{background:var(--green2);color:#fff;font-family:"Baloo 2",cursive;font-size:23px;font-weight:800;border-radius:999px;padding:13px 30px;box-shadow:0 6px 0 #075c31;min-height:56px}
+.bigBtn:active{transform:translateY(4px);box-shadow:0 2px 0 #075c31}
+.goldBtn{background:var(--gold);color:#5b3700;box-shadow:0 6px 0 #b97e00}
+h2{font-family:"Baloo 2",cursive;font-size:clamp(30px,8vw,42px);line-height:1.02;margin:4px 0 6px;color:var(--deep)}
+.lead{font-size:18px;font-weight:700;line-height:1.35;margin:6px 0 14px}
+.menuGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.menuCard{border-radius:20px;padding:11px 10px 9px;color:#fff;text-align:center;font-weight:900;font-size:16px;line-height:1.12;box-shadow:0 5px 0 rgba(0,0,0,.22);min-height:88px}
+.menuCard:last-child{grid-column:span 2}
+.menuCard:active{transform:translateY(3px)}
+.menuCard .ic{font-size:34px;display:block;margin-bottom:4px;line-height:1}
+.menuCard small{display:block;font-weight:700;font-size:13px;opacity:.92;margin-top:4px}
+.preview{text-align:center;color:#fff}
+.preview .pad{padding-top:16px}
+.preview .scene{font-size:clamp(64px,18vw,110px);line-height:1.1;margin:8px 0;filter:drop-shadow(0 10px 12px rgba(0,0,0,.25))}
+.preview h2{color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.22)}
+.preview .lead{max-width:420px;margin-left:auto;margin-right:auto}
+.tapHint{font-weight:900;opacity:.95}
+.backPage{background:radial-gradient(circle at 50% 20%,#ff5d73,#c8102e 55%,#8f0a22);color:#fff;text-align:center}
+.backPage h2{color:#fff}
+.nameBox{background:#fff;border-radius:16px;padding:10px;margin:16px auto;max-width:430px;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.nameBox input{width:100%;border:0;border-bottom:4px dashed #f4a261;font-family:"Baloo 2",cursive;font-size:30px;text-align:center;color:var(--deep);padding:8px 4px;background:transparent;min-height:56px}
+.nameBox input:focus{outline:none;border-bottom-color:var(--green2)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;width:min(94vw,580px);margin:14px auto 0}
+.navBtn{background:#fff;color:var(--deep);font-family:"Baloo 2",cursive;font-size:19px;font-weight:800;border-radius:999px;padding:11px 20px;box-shadow:0 5px 0 rgba(0,0,0,.35);min-height:52px;min-width:118px}
+.navBtn:disabled{opacity:.4}
+.navBtn:active:not(:disabled){transform:translateY(3px)}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.45)}
+.dots i.on{background:var(--gold2);transform:scale(1.35)}
+.pageNum{color:#fff;font-weight:900;text-align:center;margin-top:8px;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+/* FULLSCREEN ACTIVITY */
+#stage{position:fixed;inset:0;z-index:50;display:none;overscroll-behavior:contain;background:linear-gradient(180deg,#0d3b73,#155e8a 60%,#dff6ff 140%);overflow-y:auto;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+#stage.open{display:block}
+.stageHead{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;padding:10px 10px;background:rgba(7,29,66,.92);backdrop-filter:blur(6px)}
+.closeBtn{background:var(--red);color:#fff;font-family:"Baloo 2",cursive;font-size:16px;font-weight:800;border-radius:999px;padding:9px 13px;box-shadow:0 4px 0 #7a0a1e;flex:none;white-space:nowrap}
+.stageTitle{color:#fff;font-family:"Baloo 2",cursive;font-size:clamp(16px,4.4vw,27px);font-weight:800;line-height:1.05;flex:1;text-align:center;min-width:0}
+.stageHead .lang button{padding:8px 11px;min-width:46px}
+.stageHead .listenTop{padding:9px 11px}
+.stageBody{max-width:860px;margin:0 auto;padding:16px 14px 40px}
+.card{background:var(--paper);border-radius:26px;padding:18px;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.guideRow{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.guideRow .dolphinWrap{width:104px;flex:none;margin:0}
+.guideBubble{background:#fff;border-radius:18px;padding:12px 15px;font-weight:800;font-size:17px;line-height:1.35;box-shadow:0 5px 0 rgba(0,0,0,.15);flex:1}
+.msg{min-height:30px;text-align:center;font-family:"Baloo 2",cursive;font-size:22px;font-weight:800;color:var(--green);margin:12px 0 4px}
+.msg.bad{color:var(--red)}
+.toolRow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.toolBtn{background:var(--deep);color:#fff;border-radius:999px;padding:11px 22px;font-weight:900;font-size:17px;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.toolBtn.green{background:var(--green2);box-shadow:0 4px 0 #075c31}
+.toolBtn.gold{background:var(--gold);color:#5b3700;box-shadow:0 4px 0 #b97e00}
+/* coloring */
+.palette{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 4px}
+.swatch{width:52px;height:52px;border-radius:50%;border:4px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.3);padding:0}
+.swatch.on{outline:4px solid var(--deep);transform:scale(1.14)}
+.colorSvg{width:100%;height:auto;display:block;border-radius:18px;background:#fff}
+.fillable{cursor:pointer;stroke:#17324f;stroke-width:3;stroke-linejoin:round}
+/* ispy */
+.spyScene{position:relative;height:min(52dvh,460px);min-height:340px;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#123f7d 0 55%,#eaf7ff 55% 100%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.6)}
+.spyScene:before{content:"";position:absolute;left:50%;bottom:6%;transform:translateX(-50%);width:0;height:0;border-left:120px solid transparent;border-right:120px solid transparent;border-bottom:300px solid rgba(11,122,67,.85)}
+.spyItem{position:absolute;background:none;padding:4px;font-size:40px;line-height:1;min-width:52px;min-height:52px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35));transition:transform .2s}
+.spyItem.found{opacity:.35;transform:scale(.8)!important}
+.spyItem.found:after{content:"✓";position:absolute;inset:0;color:#0b7a43;font-size:44px;font-weight:900;text-shadow:0 0 4px #fff}
+.spyItem.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.checkList{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.chip{background:#fff;border:3px solid var(--sky);border-radius:999px;padding:8px 14px;font-weight:900;font-size:16px}
+.chip.done{background:#d9f7e5;border-color:var(--green2);color:var(--green)}
+/* maze */
+.maze{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;background:#bfe6ff;padding:8px;border-radius:18px;max-width:560px;margin:0 auto}
+.cell{aspect-ratio:1;min-width:0;min-height:0;overflow:hidden;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:clamp(15px,5vw,32px);padding:0;line-height:1}
+.cell.wall{background:#0b6b3a}
+.cell.goal{background:#fff3c4}
+.arrows{display:grid;grid-template-columns:repeat(3,72px);grid-template-rows:repeat(2,64px);gap:8px;justify-content:center;margin-top:16px}
+.arrows button{background:var(--red);color:#fff;font-size:30px;border-radius:18px;box-shadow:0 5px 0 #7a0a1e}
+.arrows button:active{transform:translateY(3px)}
+.aUp{grid-column:2}.aLeft{grid-column:1;grid-row:2}.aDown{grid-column:2;grid-row:2}.aRight{grid-column:3;grid-row:2}
+/* pattern */
+.patRow{background:#fff;border-radius:18px;padding:14px;margin-bottom:12px;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.patSeq{font-size:clamp(25px,6.8vw,40px);letter-spacing:3px;line-height:1.3}
+.patChoices{display:flex;gap:12px;justify-content:center;margin-top:8px}
+.patChoices button{font-size:38px;background:#eaf7ff;border:3px solid var(--sky);border-radius:16px;width:76px;height:68px}
+.patChoices button.right{background:#d9f7e5;border-color:var(--green2)}
+.patChoices button.wrong{background:#ffe0e5;border-color:var(--red);animation:shake .4s}
+/* memory */
+.memGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:560px;margin:0 auto}
+.memCard{aspect-ratio:.85;border-radius:18px;background:linear-gradient(160deg,var(--red2),var(--red));color:#fff;font-size:44px;box-shadow:0 5px 0 rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center}
+.memCard.open{background:#fff;border:4px solid var(--gold)}
+.memCard.matched{background:#d9f7e5;border:4px solid var(--green2);opacity:.85}
+/* wyr */
+.wyrQ{text-align:center;font-family:"Baloo 2",cursive;font-size:clamp(24px,6vw,34px);font-weight:800;color:var(--deep);margin:6px 0 16px}
+.wyrGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wyrBtn{border-radius:24px;padding:26px 12px;color:#fff;font-family:"Baloo 2",cursive;font-size:clamp(20px,5.4vw,27px);font-weight:800;line-height:1.15;box-shadow:0 6px 0 rgba(0,0,0,.25);min-height:170px}
+.wyrBtn .ic{font-size:64px;display:block;margin-bottom:8px}
+.wyrBtn.picked{outline:6px solid var(--gold2);transform:scale(1.03)}
+.progress{text-align:center;font-weight:900;color:#fff;margin-bottom:10px;font-size:16px;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+/* story */
+.storyScene{text-align:center;font-size:clamp(76px,20vw,120px);line-height:1.15;margin:4px 0}
+.storyText{font-size:clamp(22px,5.8vw,30px);font-weight:800;line-height:1.45;text-align:center;color:var(--deep);max-width:640px;margin:8px auto;min-height:130px}
+.storyText.reading{background:#fff3c4;border-radius:16px;padding:10px}
+.confetti{position:fixed;top:-16px;z-index:99;width:11px;height:16px;border-radius:3px;pointer-events:none;animation:conf 2.6s ease-in forwards}
+@keyframes conf{to{transform:translateY(108vh) rotate(720deg);opacity:.85}}
+@media(max-width:430px){.menuGrid{grid-template-columns:1fr 1fr}.pad{padding:18px 16px 22px 28px}.navBtn{min-width:104px;padding:11px 12px}.listenTop{padding:9px 10px;font-size:14px}.school{font-size:14px}.guideRow .dolphinWrap{width:82px}.wyrGrid{grid-template-columns:1fr 1fr;gap:10px}.memGrid{gap:9px}}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="topbar">
+    <div class="school"><small id="schoolSmall">Lampton Elementary</small><span id="schoolLine">Cozy Christmas Quest</span></div>
+    <button class="listenTop" id="listenTop" type="button">🔊 Listen</button>
+    <div class="lang" role="group" aria-label="Language / Idioma">
+      <button id="langEn" type="button">EN</button><button id="langEs" type="button">ES</button>
+    </div>
+  </div>
+  <div class="book" id="book"><div class="page" id="pageEl"></div></div>
+  <div class="nav">
+    <button class="navBtn" id="prevBtn" type="button"></button>
+    <div class="dots" id="dots"></div>
+    <button class="navBtn" id="nextBtn" type="button"></button>
+  </div>
+  <div class="pageNum" id="pageNum"></div>
+</div>
+
+<div id="stage" role="dialog" aria-modal="true">
+  <div class="stageHead">
+    <button class="closeBtn" id="closeBtn" type="button"></button>
+    <div class="stageTitle" id="stageTitle"></div>
+    <button class="listenTop" id="listenStage" type="button" aria-label="Listen / Escuchar" title="Listen / Escuchar">🔊</button>
+    <div class="lang" role="group" aria-label="Language / Idioma">
+      <button id="langEn2" type="button">EN</button><button id="langEs2" type="button">ES</button>
+    </div>
+  </div>
+  <div class="stageBody" id="stageBody"></div>
+</div>
+
+<script>
+"use strict";
+/* ---------- Language ---------- */
+var lang="en";
+var T={
+en:{schoolSmall:"Lampton Elementary",schoolLine:"Cozy Christmas Quest",listen:"🔊 Listen",back:"◀ Back",next:"Next ▶",page:function(a,b){return "Page "+a+" of "+b},
+coverKicker:"Lampton Elementary School",coverTitle:'Cozy <span class="gold">Christmas</span> Quest',coverSub:"A Christmas activity e-booklet for all Lampton Dolphins!",
+coverSpeech:"Hi, Dolphin friends! I'm Dash the Dolphin. Flip the pages, pick an activity, and let's play!",
+openBook:"Open the Book ▶",listenCover:"🔊 Hear Dash",
+menuTitle:"Pick Your Activity!",menuSub:"Tap an activity and it will open big, just for you. Flip the pages to see them all first, if you like!",
+play:"▶ Play!",tapHint:"Tap Play — it opens full screen!",
+belongsTitle:"This Christmas booklet belongs to:",belongsPh:"Write your name",belongsSub:"Great job, Dolphin! Merry Christmas from Lampton Elementary!",
+backToBook:"◀ Back to Book",reset:"↺ Start Over",great:"Great job!",tryAgain:"Try again, you can do it!",youDidIt:"🎉 You did it, Dolphin!",
+narratorMenu:"Hi Dolphin friends! I'm Dash the Dolphin. Pick an activity: coloring, I Spy, the snowy maze, Pattern Jam, Ornament Matchup, Would You Rather, or listen to my Christmas story. Tap one to play!",
+acts:{
+color:{name:"Christmas Coloring",icon:"🖍️",color:"#e63950",desc:"Pick a color, then tap the picture to paint Dash, the tree, the gifts, and more!",guide:"Pick a color at the bottom, then tap any part of the picture to paint it. Make it merry!",pickColor:"Now tap the picture to paint!"},
+ispy:{name:"Christmas I Spy",icon:"🔍",color:"#0b7a43",desc:"Look carefully! Can you find everything hiding in the Christmas scene?",guide:"I spy with my little eye... tap each thing you find. Watch the list check off!",items:{star:"stars",gift:"gifts",bell:"bells",dolphin:"Dash the Dolphin"},foundAll:"You found everything! Super eyes, Dolphin!",notThat:"That's not on the list. Keep looking!"},
+maze:{name:"Snowy Maze",icon:"🌲",color:"#155e8a",desc:"Help Dash swim through the snowy trees to reach the Christmas tree!",guide:"Use the arrow buttons, tap a square next to Dash, or use keyboard arrows. Reach the big Christmas tree!",win:"Dash reached the Christmas tree! Merry Christmas!",bump:"Oops, that's a tree! Try another way."},
+pattern:{name:"Pattern Jam",icon:"🔔",color:"#7b2cbf",desc:"What comes next? Tap the picture that finishes each Christmas pattern.",guide:"Look at each pattern. What comes next? Tap the right picture!",right:"Yes! That's the pattern!",wrong:"Hmm, look at the pattern again."},
+ornament:{name:"Ornament Matchup",icon:"🎄",color:"#c8102e",desc:"Flip the ornaments and find every matching pair!",guide:"Tap two ornaments. If they match, they stay. Find all four pairs!",pairs:function(a,b){return "Pairs found: "+a+" of "+b},win:"All pairs matched! The tree looks beautiful!"},
+wyr:{name:"Would You Rather?",icon:"☕",color:"#e76f51",desc:"Silly Christmas choices! Tap the one you like best. There are no wrong answers!",guide:"Tap the one you like best. I love hearing your choices!",of:function(a,b){return "Choice "+a+" of "+b},done:"Those were great choices, Dolphin! Merry Christmas!",again:"Play Again"},
+story:{name:"Dash's Christmas Story",icon:"📖",color:"#0b7a43",desc:"Snuggle in! Dash will read you a cozy Christmas story out loud.",guide:"Tap Listen and I'll read the story to you. You can also flip the story pages yourself!",listenStory:"🔊 Listen to the Story",pause:"⏸ Pause",resume:"▶ Keep Going",stop:"⏹ Stop",storyPage:function(a,b){return "Story page "+a+" of "+b},theEnd:"🎄 The End. Merry Christmas, Dolphins!"}
+},
+wyrQ:[
+{q:"Would you rather drink...",a:{icon:"☕",label:"Hot Cocoa"},b:{icon:"🍎",label:"Apple Cider"},r:"Yum! Warm and cozy either way!"},
+{q:"Would you rather have...",a:{icon:"❄️",label:"A Snowy Day"},b:{icon:"☀️",label:"A Sunny Day"},r:"Dash loves splashing in both!"},
+{q:"Would you rather build...",a:{icon:"⛄",label:"A Snowman"},b:{icon:"🏠",label:"A Gingerbread House"},r:"What a wonderful builder you are!"},
+{q:"Would you rather ride...",a:{icon:"🛷",label:"A Sled"},b:{icon:"🦌",label:"With the Reindeer"},r:"Hold on tight — wheee!"},
+{q:"Would you rather hang...",a:{icon:"🧦",label:"A Stocking"},b:{icon:"⭐",label:"A Star on the Tree"},r:"So sparkly and bright!"}
+],
+story:[
+{icon:"🐬🎄",text:"It was Christmas Eve at Lampton Elementary, and Dash the Dolphin was decorating the big tree in the library. He hung every ornament with a happy splash."},
+{icon:"⭐",text:"But oh no! The golden star for the top of the tree was missing. \"Where could it be?\" said Dash. He looked under the books and behind the chairs."},
+{icon:"🔍🧦",text:"Dash followed a trail of glitter down the hall. It sparkled past the stockings, past the snowflakes on the windows, all the way to the front door."},
+{icon:"⛄",text:"Outside, a little snowman was holding the star. \"I only wanted to shine for one night,\" said the snowman. Dash smiled his biggest dolphin smile."},
+{icon:"🤝💛",text:"\"Then let's share the shine,\" said Dash. Together, they carried the star back inside, and every Lampton Dolphin helped lift it to the top of the tree."},
+{icon:"🌟🎶",text:"The star glowed warm and bright. The Dolphins sang Christmas songs, drank hot cocoa, and the little snowman waved from the window, shining too."},
+{icon:"🎄🐬",text:"\"Christmas is best when we share the light,\" said Dash. \"Merry Christmas, Lampton Dolphins!\" And everyone cheered. The end."}
+]},
+es:{schoolSmall:"Escuela Primaria Lampton",schoolLine:"Aventura Navideña",listen:"🔊 Escuchar",back:"◀ Atrás",next:"Siguiente ▶",page:function(a,b){return "Página "+a+" de "+b},
+coverKicker:"Escuela Primaria Lampton",coverTitle:'Aventura <span class="gold">Navideña</span>',coverSub:"¡Un librito de actividades de Navidad para todos los Delfines de Lampton!",
+coverSpeech:"¡Hola, amigos Delfines! Soy Dash el Delfín. ¡Pasen las páginas, elijan una actividad y a jugar!",
+openBook:"Abrir el libro ▶",listenCover:"🔊 Escuchar a Dash",
+menuTitle:"¡Elige tu actividad!",menuSub:"Toca una actividad y se abrirá en grande, solo para ti. ¡Pasa las páginas para verlas todas primero, si quieres!",
+play:"▶ ¡Jugar!",tapHint:"Toca Jugar — ¡se abre en pantalla completa!",
+belongsTitle:"Este librito de Navidad pertenece a:",belongsPh:"Escribe tu nombre",belongsSub:"¡Muy bien, Delfín! ¡Feliz Navidad de parte de la Escuela Primaria Lampton!",
+backToBook:"◀ Volver al libro",reset:"↺ Empezar de nuevo",great:"¡Muy bien!",tryAgain:"Inténtalo otra vez, ¡tú puedes!",youDidIt:"🎉 ¡Lo lograste, Delfín!",
+narratorMenu:"¡Hola, amigos Delfines! Soy Dash el Delfín. Elige una actividad: colorear, Veo Veo, el laberinto de nieve, el juego de patrones, parejas de adornos, ¿Qué prefieres?, o escucha mi cuento de Navidad. ¡Toca una para jugar!",
+acts:{
+color:{name:"Colorea la Navidad",icon:"🖍️",color:"#e63950",desc:"Elige un color y toca el dibujo para pintar a Dash, el árbol, los regalos y más.",guide:"Elige un color abajo y toca cualquier parte del dibujo para pintarla. ¡Hazlo muy alegre!",pickColor:"¡Ahora toca el dibujo para pintar!"},
+ispy:{name:"Veo Veo Navideño",icon:"🔍",color:"#0b7a43",desc:"¡Mira con cuidado! ¿Puedes encontrar todo lo que se esconde en la escena de Navidad?",guide:"Veo veo... toca cada cosa que encuentres. ¡Mira cómo se marca la lista!",items:{star:"estrellas",gift:"regalos",bell:"campanas",dolphin:"Dash el Delfín"},foundAll:"¡Encontraste todo! ¡Qué buenos ojos, Delfín!",notThat:"Eso no está en la lista. ¡Sigue buscando!"},
+maze:{name:"Laberinto de Nieve",icon:"🌲",color:"#155e8a",desc:"¡Ayuda a Dash a nadar entre los árboles con nieve para llegar al árbol de Navidad!",guide:"Usa los botones de flechas, toca un cuadro junto a Dash o usa las flechas del teclado. ¡Llega al árbol de Navidad grande!",win:"¡Dash llegó al árbol de Navidad! ¡Feliz Navidad!",bump:"¡Uy, eso es un árbol! Prueba por otro camino."},
+pattern:{name:"Juego de Patrones",icon:"🔔",color:"#7b2cbf",desc:"¿Qué sigue? Toca el dibujo que completa cada patrón de Navidad.",guide:"Mira cada patrón. ¿Qué sigue? ¡Toca el dibujo correcto!",right:"¡Sí! ¡Ese es el patrón!",wrong:"Mmm, mira el patrón otra vez."},
+ornament:{name:"Parejas de Adornos",icon:"🎄",color:"#c8102e",desc:"¡Voltea los adornos y encuentra todas las parejas iguales!",guide:"Toca dos adornos. Si son iguales, se quedan. ¡Encuentra las cuatro parejas!",pairs:function(a,b){return "Parejas encontradas: "+a+" de "+b},win:"¡Todas las parejas listas! ¡El árbol se ve hermoso!"},
+wyr:{name:"¿Qué Prefieres?",icon:"☕",color:"#e76f51",desc:"¡Elecciones divertidas de Navidad! Toca la que más te guste. ¡No hay respuestas incorrectas!",guide:"Toca la que más te guste. ¡Me encanta escuchar tus elecciones!",of:function(a,b){return "Elección "+a+" de "+b},done:"¡Fueron elecciones geniales, Delfín! ¡Feliz Navidad!",again:"Jugar otra vez"},
+story:{name:"El Cuento de Navidad de Dash",icon:"📖",color:"#0b7a43",desc:"¡Ponte cómodo! Dash te leerá un cuento de Navidad en voz alta.",guide:"Toca Escuchar y te leeré el cuento. ¡También puedes pasar las páginas tú mismo!",listenStory:"🔊 Escuchar el cuento",pause:"⏸ Pausa",resume:"▶ Seguir",stop:"⏹ Parar",storyPage:function(a,b){return "Página del cuento "+a+" de "+b},theEnd:"🎄 Fin. ¡Feliz Navidad, Delfines!"}
+},
+wyrQ:[
+{q:"¿Qué prefieres tomar...?",a:{icon:"☕",label:"Chocolate caliente"},b:{icon:"🍎",label:"Sidra de manzana"},r:"¡Qué rico! ¡Calientito y acogedor!"},
+{q:"¿Qué prefieres tener...?",a:{icon:"❄️",label:"Un día de nieve"},b:{icon:"☀️",label:"Un día soleado"},r:"¡A Dash le encanta chapotear en los dos!"},
+{q:"¿Qué prefieres construir...?",a:{icon:"⛄",label:"Un muñeco de nieve"},b:{icon:"🏠",label:"Una casa de jengibre"},r:"¡Qué buen constructor eres!"},
+{q:"¿Qué prefieres montar...?",a:{icon:"🛷",label:"Un trineo"},b:{icon:"🦌",label:"Con los renos"},r:"¡Agárrate fuerte — yuju!"},
+{q:"¿Qué prefieres colgar...?",a:{icon:"🧦",label:"Una bota navideña"},b:{icon:"⭐",label:"Una estrella en el árbol"},r:"¡Qué brillante y bonito!"}
+],
+story:[
+{icon:"🐬🎄",text:"Era la Nochebuena en la Escuela Primaria Lampton, y Dash el Delfín estaba decorando el árbol grande de la biblioteca. Colgó cada adorno con un chapuzón feliz."},
+{icon:"⭐",text:"¡Pero oh no! Faltaba la estrella dorada para la punta del árbol. \"¿Dónde estará?\", dijo Dash. Buscó debajo de los libros y detrás de las sillas."},
+{icon:"🔍🧦",text:"Dash siguió un camino de brillantina por el pasillo. Brillaba junto a las botas navideñas, junto a los copos de nieve en las ventanas, hasta la puerta principal."},
+{icon:"⛄",text:"Afuera, un muñequito de nieve tenía la estrella. \"Solo quería brillar por una noche\", dijo el muñeco de nieve. Dash sonrió con su sonrisa de delfín más grande."},
+{icon:"🤝💛",text:"\"Entonces compartamos el brillo\", dijo Dash. Juntos llevaron la estrella de vuelta adentro, y todos los Delfines de Lampton ayudaron a subirla a la punta del árbol."},
+{icon:"🌟🎶",text:"La estrella brilló cálida y luminosa. Los Delfines cantaron canciones de Navidad, tomaron chocolate caliente, y el muñequito de nieve saludó desde la ventana, brillando también."},
+{icon:"🎄🐬",text:"\"La Navidad es mejor cuando compartimos la luz\", dijo Dash. \"¡Feliz Navidad, Delfines de Lampton!\" Y todos aplaudieron. Fin."}
+]}
+};
+function t(){return T[lang]}
+var ACT_IDS=["color","ispy","maze","pattern","ornament","wyr","story"];
+
+/* ---------- Dolphin art: Lampton mascot (royal blue, white belly, navy outline, leaping right) ---------- */
+function dolphinShapes(hat){
+return '<path d="M54 116 L16 92 Q28 118 14 142 Q40 142 60 128 Z" fill="#0096e6" stroke="#0a2a5e" stroke-width="4" stroke-linejoin="round"/>'
++'<path d="M108 40 Q118 12 146 10 Q132 28 130 44 Z" fill="#0096e6" stroke="#0a2a5e" stroke-width="4" stroke-linejoin="round"/>'
++'<path d="M46 126 C52 68 104 30 156 30 C176 30 196 42 206 54 C210 60 204 66 194 67 L176 69 C182 76 180 84 170 88 C128 108 82 126 58 132 C48 134 44 132 46 126 Z" fill="#0096e6" stroke="#0a2a5e" stroke-width="4" stroke-linejoin="round"/>'
++'<path d="M64 124 Q116 112 168 84 Q158 104 118 118 Q82 130 64 124 Z" fill="#ffffff"/>'
++'<path d="M184 68 L194 67 C204 66 210 60 206 54 C202 48 194 42 186 38 Q196 52 184 68 Z" fill="#eef6fb"/>'
++'<path d="M112 92 Q104 122 78 134 Q94 106 96 90 Z" fill="#0096e6" stroke="#0a2a5e" stroke-width="4" stroke-linejoin="round"/>'
++'<circle cx="164" cy="54" r="7" fill="#0a2a5e"/><circle cx="167" cy="51" r="2.6" fill="#fff"/>'
++'<path d="M172 76 Q184 80 194 70" fill="none" stroke="#0a2a5e" stroke-width="3.5" stroke-linecap="round"/>'
++'<ellipse cx="150" cy="74" rx="9" ry="5.5" fill="#ffb3c6" opacity=".9"/>'
++(hat?'<path d="M128 34 Q142 2 180 4 Q160 16 154 36 Z" fill="#d90429" stroke="#8f0a22" stroke-width="3" stroke-linejoin="round"/>'
++'<rect x="120" y="30" width="46" height="14" rx="7" transform="rotate(10 143 37)" fill="#fff" stroke="#d9e6ef" stroke-width="2"/>'
++'<circle cx="182" cy="5" r="10" fill="#fff" stroke="#d9e6ef" stroke-width="2"/>':"");
+}
+function dolphinSVG(cls){
+return '<svg class="'+(cls||"")+'" viewBox="0 -16 220 186" width="100%" role="img" aria-label="Dash the Dolphin, the Lampton Elementary mascot">'
++dolphinShapes(true)
++'<path d="M52 152 q11-9 22 0 q11 9 22 0 q11-9 22 0 q11 9 22 0 q11-9 22 0" fill="none" stroke="#7fd4ff" stroke-width="5" stroke-linecap="round"/>'
++'</svg>';
+}
+/* Upright Lampton Elementary logo badge, recreated from the school shirt */
+var logoSeq=0;
+function logoSVG(){
+var id="lg"+(++logoSeq);
+return '<svg viewBox="0 0 360 312" role="img" aria-label="Lampton Elementary logo: Respectful, Responsible, Safe">'
++'<defs><clipPath id="'+id+'c"><circle cx="180" cy="112" r="74"/></clipPath>'
++'<path id="'+id+'a" d="M95 135 A88 88 0 1 1 265 135" fill="none"/></defs>'
++'<circle cx="180" cy="112" r="104" fill="#0a2a5e" stroke="#ffffff" stroke-width="5"/>'
++'<g clip-path="url(#'+id+'c)">'
++'<circle cx="180" cy="112" r="74" fill="#0d3b73"/>'
++'<circle cx="208" cy="136" r="64" fill="#ffb703"/>'
++'<path d="M100 188 Q180 226 262 164 L262 200 Q180 238 100 200 Z" fill="#f59e0b"/>'
++'<g transform="translate(97 47) scale(0.76)">'+dolphinShapes(false)+'</g>'
++'</g>'
++'<circle cx="180" cy="112" r="74" fill="none" stroke="#ffffff" stroke-width="3"/>'
++'<text font-family="Nunito,Arial,sans-serif" font-size="14" font-weight="900" letter-spacing="1" fill="#ffffff">'
++'<textPath href="#'+id+'a" startOffset="50%" text-anchor="middle">RESPECTFUL, RESPONSIBLE, SAFE</textPath></text>'
++'<text x="180" y="262" text-anchor="middle" font-family="\'Baloo 2\',\'Arial Black\',Arial,sans-serif" font-size="54" font-weight="900" letter-spacing="3" fill="#ffb703" stroke="#0a2a5e" stroke-width="8" paint-order="stroke" stroke-linejoin="round">LAMPTON</text>'
++'<rect x="66" y="272" width="228" height="32" rx="7" fill="#29b6f6" stroke="#0a2a5e" stroke-width="3"/>'
++'<text x="180" y="295" text-anchor="middle" font-family="Nunito,Arial,sans-serif" font-size="20" font-weight="900" letter-spacing="7" fill="#ffffff">ELEMENTARY</text>'
++'</svg>';
+}
+
+/* ---------- Speech ---------- */
+var speaking=false,speakingText="",speechGen=0,speechTimer=null;
+function pickVoice(){
+  if(!("speechSynthesis" in window))return null;
+  var vs=speechSynthesis.getVoices(),want=lang==="es"?"es":"en",i;
+  for(i=0;i<vs.length;i++){if(vs[i].lang&&vs[i].lang.toLowerCase().indexOf(want)===0)return vs[i]}
+  return null;
+}
+if("speechSynthesis" in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}}
+function clearSpeechTimer(){if(speechTimer){clearInterval(speechTimer);speechTimer=null}}
+function speak(text,onend,onerror){
+  if(!("speechSynthesis" in window)){if(onerror)onerror();return}
+  var gen=++speechGen;
+  speechSynthesis.cancel();
+  try{speechSynthesis.resume()}catch(e){}
+  var u=new SpeechSynthesisUtterance(text);
+  u.lang=lang==="es"?"es-MX":"en-US";u.rate=.92;u.pitch=1.15;
+  var v=pickVoice();if(v)u.voice=v;
+  speaking=true;speakingText=text;
+  u.onend=function(){if(gen!==speechGen)return;clearSpeechTimer();speaking=false;speakingText="";if(onend)onend()};
+  u.onerror=function(){if(gen!==speechGen)return;clearSpeechTimer();speaking=false;speakingText="";if(onerror)onerror()};
+  speechSynthesis.speak(u);
+  clearSpeechTimer();
+  speechTimer=setInterval(function(){
+    if(gen===speechGen&&speechSynthesis.speaking&&!speechSynthesis.paused){
+      try{speechSynthesis.resume()}catch(e){}}},5000);
+}
+function stopSpeak(){speechGen++;clearSpeechTimer();speaking=false;speakingText="";
+  if("speechSynthesis" in window){speechSynthesis.cancel();
+    try{speechSynthesis.resume()}catch(e){}}}
+function toggleSpeak(text){
+  if(speaking&&"speechSynthesis" in window&&speechSynthesis.speaking)stopSpeak();
+  else speak(text);
+}
+
+/* ---------- Snow + confetti ---------- */
+(function(){var s=document.getElementById("snow"),glyphs=["❄","•","✦"],i,el;
+for(i=0;i<42;i++){el=document.createElement("span");el.className="flake";el.textContent=glyphs[i%3];
+el.style.left=(Math.random()*96)+"vw";el.style.fontSize=(10+Math.random()*16)+"px";
+el.style.animationDuration=(7+Math.random()*9)+"s";el.style.animationDelay=(-Math.random()*12)+"s";s.appendChild(el)}})();
+function confetti(){var colors=["#e63950","#12a15c","#ffd60a","#45b6f2","#ff8fab"],i,el;
+for(i=0;i<70;i++){el=document.createElement("div");el.className="confetti";
+el.style.left=(Math.random()*100)+"vw";el.style.background=colors[i%5];
+el.style.animationDelay=(Math.random()*.7)+"s";el.style.transform="rotate("+(Math.random()*360)+"deg)";
+(stageOpen?stage:document.body).appendChild(el);(function(n){setTimeout(function(){n.remove()},3600)})(el)}}
+
+/* ---------- Book ---------- */
+var page=0, TOTAL=10, savedName="";
+function escAttr(s){return s.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")} /* cover, menu, 7 activities, back */
+var pageEl=document.getElementById("pageEl");
+function lights(){var c=["#ffd60a","#ff5d73","#2ee66b","#45b6f2","#ff9f1c"],h='<div class="lights" aria-hidden="true">',i;
+for(i=0;i<9;i++)h+='<i style="background:'+c[i%5]+';color:'+c[i%5]+';animation-delay:'+(i*.13)+'s"></i>';return h+"</div>"}
+function renderPage(dir){
+  var L=t(),h="";
+  pageEl.className="page"+(dir?(dir>0?" flipNext":" flipPrev"):"");
+  if(page===0){
+    pageEl.classList.add("cover");
+    h='<div class="pad">'+lights()
+    +'<div class="logoWrap">'+logoSVG()+'</div><h1>'+L.coverTitle+'</h1>'
+    +'<p class="sub">'+L.coverSub+'</p>'
+    +'<div class="dolphinWrap bob">'+dolphinSVG()+'</div>'
+    +'<div class="speech">'+L.coverSpeech+'</div>'
+    +'<div class="coverBtns"><button class="bigBtn" id="openBtn" type="button">'+L.openBook+'</button>'
+    +'<button class="bigBtn goldBtn" id="hearBtn" type="button">'+L.listenCover+'</button></div>'
+    +'</div>';
+  }else if(page===1){
+    h='<div class="pad"><h2>'+L.menuTitle+'</h2><p class="lead">'+L.menuSub+'</p><div class="menuGrid">'
+    +ACT_IDS.map(function(id){var a=L.acts[id];
+      return '<button class="menuCard" type="button" data-act="'+id+'" style="background:'+a.color+'"><span class="ic">'+a.icon+'</span>'+a.name+'<small>'+L.play+'</small></button>'}).join("")
+    +'</div></div>';
+  }else if(page>=2&&page<=8){
+    var id=ACT_IDS[page-2],a=L.acts[id];
+    pageEl.style.background="linear-gradient(180deg,"+a.color+","+a.color+"cc)";
+    h='<div class="pad preview">'+lights()+'<div class="scene">'+a.icon+'</div><h2>'+a.name+'</h2>'
+    +'<p class="lead">'+a.desc+'</p>'
+    +'<div class="dolphinWrap" style="width:140px">'+dolphinSVG("bob")+'</div>'
+    +'<button class="bigBtn goldBtn" type="button" data-act="'+id+'">'+L.play+'</button>'
+    +'<p class="tapHint">'+L.tapHint+'</p></div>';
+  }else{
+    pageEl.classList.add("backPage");
+    h='<div class="pad">'+lights()+'<div class="logoWrap">'+logoSVG()+'</div><div class="dolphinWrap bob" style="width:130px">'+dolphinSVG()+'</div>'
+    +'<h2>'+L.belongsTitle+'</h2>'
+    +'<div class="nameBox"><input id="nameInput" type="text" maxlength="30" autocomplete="off" value="'+escAttr(savedName)+'" placeholder="'+L.belongsPh+'" aria-label="'+L.belongsTitle+'"></div>'
+    +'<p class="sub">'+L.belongsSub+'</p><br>'
+    +'<button class="bigBtn goldBtn" id="againBtn" type="button">↺ '+(lang==="es"?"Leer otra vez":"Read Again")+'</button></div>';
+  }
+  if(page<2||page>8)pageEl.style.background="";
+  pageEl.innerHTML=h;pageEl.scrollTop=0;
+  document.getElementById("prevBtn").textContent=L.back;
+  document.getElementById("nextBtn").textContent=L.next;
+  document.getElementById("prevBtn").disabled=page===0;
+  document.getElementById("nextBtn").disabled=page===TOTAL-1;
+  document.getElementById("pageNum").textContent=L.page(page+1,TOTAL);
+  var dots="";for(var i=0;i<TOTAL;i++)dots+='<i class="'+(i===page?"on":"")+'"></i>';
+  document.getElementById("dots").innerHTML=dots;
+  var ob=document.getElementById("openBtn");if(ob)ob.onclick=function(){goPage(1)};
+  var hb=document.getElementById("hearBtn");if(hb)hb.onclick=function(){toggleSpeak(L.coverSpeech+" "+L.narratorMenu)};
+  var ag=document.getElementById("againBtn");if(ag)ag.onclick=function(){goPage(0)};
+  var ni=document.getElementById("nameInput");if(ni)ni.oninput=function(){savedName=ni.value};
+  Array.prototype.forEach.call(pageEl.querySelectorAll("[data-act]"),function(b){
+    b.onclick=function(){openActivity(b.getAttribute("data-act"))}});
+}
+function goPage(n){if(n<0||n>=TOTAL)return;var d=n>page?1:-1;page=n;stopSpeak();renderPage(d)}
+document.getElementById("prevBtn").onclick=function(){goPage(page-1)};
+document.getElementById("nextBtn").onclick=function(){goPage(page+1)};
+var tx=null,ty=null;
+document.getElementById("book").addEventListener("touchstart",function(e){
+  tx=e.changedTouches[0].clientX;ty=e.changedTouches[0].clientY},{passive:true});
+document.getElementById("book").addEventListener("touchend",function(e){
+  if(tx===null)return;
+  var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;ty=null;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)goPage(page+(dx<0?1:-1));},{passive:true});
+document.addEventListener("keydown",function(e){
+  var tag=e.target&&e.target.tagName;
+  if(tag==="INPUT"||tag==="TEXTAREA")return;
+  if(stageOpen){if(e.key==="Escape"){closeActivity();return}if(currentAct==="maze")mazeKey(e);return}
+  if(e.key==="ArrowRight")goPage(page+1);if(e.key==="ArrowLeft")goPage(page-1);});
+
+/* ---------- Language toggle ---------- */
+function setLang(l){lang=l;stopSpeak();storyReading=false;
+  document.documentElement.lang=l;
+  ["langEn","langEn2"].forEach(function(id){document.getElementById(id).className=l==="en"?"on":""});
+  ["langEs","langEs2"].forEach(function(id){document.getElementById(id).className=l==="es"?"on":""});
+  document.getElementById("schoolLine").textContent=t().schoolLine;
+  document.getElementById("schoolSmall").textContent=t().schoolSmall;
+  document.getElementById("listenTop").textContent=t().listen;
+  renderPage(0);
+  if(stageOpen&&currentAct)renderActivity(currentAct);
+}
+["langEn","langEn2"].forEach(function(id){document.getElementById(id).onclick=function(){setLang("en")}});
+["langEs","langEs2"].forEach(function(id){document.getElementById(id).onclick=function(){setLang("es")}});
+function pageNarration(){var L=t();
+  if(page===0)return L.coverSpeech+" "+L.narratorMenu;
+  if(page===1)return L.narratorMenu;
+  if(page>=2&&page<=8){var a=L.acts[ACT_IDS[page-2]];return a.name+". "+a.desc+" "+a.guide}
+  return L.belongsTitle+" "+L.belongsSub}
+document.getElementById("listenTop").onclick=function(){toggleSpeak(pageNarration())};
+
+/* ---------- Full-screen stage ---------- */
+var stageOpen=false,currentAct=null,lastFocus=null;
+var stage=document.getElementById("stage"),stageBody=document.getElementById("stageBody");
+function openActivity(id){
+  if(id==="maze"&&mazeWon){mazePos={x:0,y:0};mazeWon=false}
+  if(id==="ispy"&&SPY.every(function(x,j){return x.type==="decoy"||spyFound[j]}))spyFound={};
+  if(id==="pattern"&&Object.keys(patDone).length===PATTERNS.length)patDone={};
+  if(id==="ornament"&&Object.keys(memMatched).length===8){memDeck=newDeck();memOpen=[];memMatched={}}
+  if(id==="wyr"&&wyrIdx>=t().wyrQ.length){wyrIdx=0;wyrPicked=null}
+  if(id==="story"&&storyIdx>=t().story.length-1)storyIdx=0;
+  lastFocus=document.activeElement;
+  currentAct=id;stageOpen=true;stopSpeak();storyReading=false;memGen++;
+  stage.classList.add("open");stage.scrollTop=0;
+  document.body.style.overflow="hidden";
+  renderActivity(id);
+  document.getElementById("closeBtn").focus();
+  try{var fp=stage.requestFullscreen&&stage.requestFullscreen();
+    if(fp&&fp.catch)fp.catch(function(){})}catch(e){}
+}
+function closeActivity(){
+  stopSpeak();storyReading=false;memGen++;
+  stageOpen=false;currentAct=null;stage.classList.remove("open");
+  document.body.style.overflow="";
+  try{var ep=document.fullscreenElement&&document.exitFullscreen();
+    if(ep&&ep.catch)ep.catch(function(){})}catch(e){}
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+document.getElementById("closeBtn").onclick=closeActivity;
+document.getElementById("listenStage").onclick=function(){
+  if(currentAct)toggleSpeak(t().acts[currentAct].guide)};
+function guideHTML(id){
+  return '<div class="guideRow"><div class="dolphinWrap bob">'+dolphinSVG()+'</div>'
+  +'<div class="guideBubble">'+t().acts[id].guide+'</div></div>';
+}
+function renderActivity(id){
+  var L=t();
+  document.getElementById("closeBtn").textContent=L.backToBook;
+  document.getElementById("stageTitle").textContent=L.acts[id].icon+" "+L.acts[id].name;
+  ({color:actColor,ispy:actIspy,maze:actMaze,pattern:actPattern,ornament:actOrnament,wyr:actWyr,story:actStory})[id]();
+}
+
+/* ---------- 1. Coloring ---------- */
+var PALETTE=["#e63950","#ff8fab","#ff9f1c","#ffd60a","#12a15c","#45b6f2","#155e8a","#7b2cbf","#8a5a2b","#ffffff"];
+var curColor=PALETTE[0],fills={};
+function fillable(id,shape,def){return shape.replace("FILL",fills[id]||def).replace("ID",id)}
+function actColor(){
+  var L=t();
+  var shapes=[
+   fillable("sky",'<rect class="fillable" data-f="ID" x="0" y="0" width="600" height="440" fill="FILL" style="stroke:none"/>',"#dff3ff"),
+   fillable("snow",'<path class="fillable" data-f="ID" d="M0 340 Q150 300 300 335 Q450 368 600 330 L600 440 L0 440Z" fill="FILL"/>',"#ffffff"),
+   fillable("tree1",'<path class="fillable" data-f="ID" d="M300 60 L370 180 L230 180Z" fill="FILL"/>',"#ffffff"),
+   fillable("tree2",'<path class="fillable" data-f="ID" d="M300 130 L395 265 L205 265Z" fill="FILL"/>',"#ffffff"),
+   fillable("tree3",'<path class="fillable" data-f="ID" d="M300 205 L420 350 L180 350Z" fill="FILL"/>',"#ffffff"),
+   fillable("trunk",'<rect class="fillable" data-f="ID" x="278" y="348" width="44" height="46" rx="6" fill="FILL"/>',"#ffffff"),
+   fillable("star",'<path class="fillable" data-f="ID" d="M300 18 l11 24 26 3 -19 18 5 26 -23-13 -23 13 5-26 -19-18 26-3Z" fill="FILL"/>',"#ffffff"),
+   fillable("orn1",'<circle class="fillable" data-f="ID" cx="300" cy="150" r="15" fill="FILL"/>',"#ffffff"),
+   fillable("orn2",'<circle class="fillable" data-f="ID" cx="262" cy="228" r="15" fill="FILL"/>',"#ffffff"),
+   fillable("orn3",'<circle class="fillable" data-f="ID" cx="342" cy="228" r="15" fill="FILL"/>',"#ffffff"),
+   fillable("orn4",'<circle class="fillable" data-f="ID" cx="300" cy="300" r="16" fill="FILL"/>',"#ffffff"),
+   fillable("orn5",'<circle class="fillable" data-f="ID" cx="238" cy="318" r="14" fill="FILL"/>',"#ffffff"),
+   fillable("orn6",'<circle class="fillable" data-f="ID" cx="365" cy="318" r="14" fill="FILL"/>',"#ffffff"),
+   fillable("gift1",'<rect class="fillable" data-f="ID" x="178" y="362" width="70" height="54" rx="8" fill="FILL"/>',"#ffffff"),
+   fillable("gift1r",'<rect class="fillable" data-f="ID" x="205" y="362" width="16" height="54" fill="FILL"/>',"#ffffff"),
+   fillable("gift2",'<rect class="fillable" data-f="ID" x="440" y="360" width="64" height="50" rx="8" fill="FILL"/>',"#ffffff"),
+   fillable("gift2r",'<rect class="fillable" data-f="ID" x="465" y="360" width="14" height="50" fill="FILL"/>',"#ffffff"),
+   fillable("stock1",'<path class="fillable" data-f="ID" d="M70 120 h44 v70 q34 10 30 36 q-4 24-34 22 q-40-2-40-34Z" fill="FILL"/>',"#ffffff"),
+   fillable("stock1t",'<rect class="fillable" data-f="ID" x="64" y="104" width="56" height="24" rx="10" fill="FILL"/>',"#ffffff"),
+   fillable("stock2",'<path class="fillable" data-f="ID" d="M492 120 h44 v70 q34 10 30 36 q-4 24-34 22 q-40-2-40-34Z" fill="FILL"/>',"#ffffff"),
+   fillable("stock2t",'<rect class="fillable" data-f="ID" x="486" y="104" width="56" height="24" rx="10" fill="FILL"/>',"#ffffff"),
+   fillable("dolphin",'<path class="fillable" data-f="ID" d="M54 330 L18 306 Q30 330 16 354 Q42 354 60 342Z" fill="FILL"/>',"#ffffff"),
+   fillable("dolphin",'<path class="fillable" data-f="ID" d="M100 256 Q108 230 132 228 Q120 244 118 258Z" fill="FILL"/>',"#ffffff"),
+   fillable("dolphin",'<path class="fillable" data-f="ID" d="M46 340 C52 286 98 250 146 250 C164 250 182 261 191 272 C194 277 189 282 180 283 L164 285 C169 291 167 298 158 301 C120 319 80 335 58 341 C49 343 44 345 46 340Z" fill="FILL"/>',"#ffffff"),
+   fillable("dbelly",'<path class="fillable" data-f="ID" d="M62 338 Q108 328 154 300 Q145 318 110 331 Q78 342 62 338Z" fill="FILL"/>',"#ffffff"),
+   fillable("dfin",'<path class="fillable" data-f="ID" d="M106 308 Q99 334 76 345 Q90 319 92 306Z" fill="FILL"/>',"#ffffff"),
+   fillable("dhat",'<path class="fillable" data-f="ID" d="M124 254 Q136 224 170 226 Q152 237 147 256Z" fill="FILL"/>',"#ffffff"),
+   fillable("moon",'<circle class="fillable" data-f="ID" cx="528" cy="62" r="30" fill="FILL"/>',"#ffffff")
+  ].join("");
+  stageBody.innerHTML='<div class="card">'+guideHTML("color")
+   +'<svg class="colorSvg" viewBox="0 0 600 440" role="img" aria-label="'+L.acts.color.name+'">'+shapes
+   +'<circle cx="154" cy="270" r="5" fill="#0a2a5e"/><circle cx="156" cy="268" r="1.8" fill="#fff"/><path d="M162 290 q10 4 18-5" stroke="#0a2a5e" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="141" cy="288" rx="8" ry="5" fill="#ffb3c6"/></svg>'
+   +'<div class="palette">'+PALETTE.map(function(c){
+      return '<button type="button" class="swatch'+(c===curColor?" on":"")+'" data-c="'+c+'" style="background:'+c+'" aria-label="'+c+'"></button>'}).join("")+'</div>'
+   +'<div class="msg" id="colorMsg">'+L.acts.color.pickColor+'</div>'
+   +'<div class="toolRow"><button class="toolBtn" id="colorReset" type="button">'+L.reset+'</button></div></div>';
+  Array.prototype.forEach.call(stageBody.querySelectorAll(".swatch"),function(b){
+    b.onclick=function(){curColor=b.getAttribute("data-c");
+      Array.prototype.forEach.call(stageBody.querySelectorAll(".swatch"),function(x){x.classList.toggle("on",x===b)})}});
+  Array.prototype.forEach.call(stageBody.querySelectorAll(".fillable"),function(el){
+    el.addEventListener("click",function(){
+      var fid=el.getAttribute("data-f");fills[fid]=curColor;
+      Array.prototype.forEach.call(stageBody.querySelectorAll('[data-f="'+fid+'"]'),
+        function(x){x.setAttribute("fill",curColor)});
+      document.getElementById("colorMsg").textContent=L.great+" 🎨";});});
+  document.getElementById("colorReset").onclick=function(){stopSpeak();fills={};actColor()};
+}
+
+/* ---------- 2. I Spy ---------- */
+var SPY=[
+ {type:"star",icon:"⭐",x:3,y:4},{type:"star",icon:"⭐",x:81,y:6},{type:"star",icon:"⭐",x:45,y:2},
+ {type:"gift",icon:"🎁",x:4,y:76},{type:"gift",icon:"🎁",x:81,y:75},{type:"gift",icon:"🎁",x:43,y:75},{type:"gift",icon:"🎁",x:63,y:78},
+ {type:"bell",icon:"🔔",x:20,y:25},{type:"bell",icon:"🔔",x:63,y:26},{type:"bell",icon:"🔔",x:43,y:52},
+ {type:"dolphin",icon:"🐬",x:81,y:51},
+ {type:"decoy",icon:"⛄",x:4,y:29},{type:"decoy",icon:"🦌",x:24,y:7},{type:"decoy",icon:"🧦",x:44,y:28},
+ {type:"decoy",icon:"🕯️",x:82,y:30},{type:"decoy",icon:"🍪",x:24,y:78},{type:"decoy",icon:"🎅",x:23,y:50},
+ {type:"decoy",icon:"❄️",x:64,y:3},{type:"decoy",icon:"🛷",x:3,y:53},{type:"decoy",icon:"🧤",x:62,y:55}
+];
+var spyFound={};
+function actIspy(){
+  var L=t(),targets=["star","gift","bell","dolphin"];
+  function count(type){return SPY.filter(function(s,i){return s.type===type&&spyFound[i]}).length}
+  function total(type){return SPY.filter(function(s){return s.type===type}).length}
+  stageBody.innerHTML='<div class="card">'+guideHTML("ispy")
+   +'<div class="spyScene">'+SPY.map(function(s,i){
+      return '<button type="button" class="spyItem'+(spyFound[i]?" found":"")+'" data-i="'+i+'" style="left:'+s.x+'%;top:'+s.y+'%" aria-label="'+s.icon+'">'+s.icon+'</button>'}).join("")+'</div>'
+   +'<div class="checkList">'+targets.map(function(ty){
+      var c=count(ty),tt=total(ty);
+      return '<span class="chip'+(c===tt?" done":"")+'" data-chip="'+ty+'">'+(c===tt?"✓ ":"")+({star:"⭐",gift:"🎁",bell:"🔔",dolphin:"🐬"})[ty]+" "+L.acts.ispy.items[ty]+": "+c+"/"+tt+'</span>'}).join("")+'</div>'
+   +'<div class="msg" id="spyMsg"></div>'
+   +'<div class="toolRow"><button class="toolBtn" id="spyReset" type="button">'+L.reset+'</button></div></div>';
+  Array.prototype.forEach.call(stageBody.querySelectorAll(".spyItem"),function(b){
+    b.onclick=function(){
+      var i=+b.getAttribute("data-i"),s=SPY[i];
+      if(s.type==="decoy"){b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
+        var m=document.getElementById("spyMsg");m.textContent=L.acts.ispy.notThat;m.className="msg bad";return}
+      if(spyFound[i])return;spyFound[i]=true;b.classList.add("found");
+      var ty=s.type,c=count(ty),tt=total(ty),
+          chip=stageBody.querySelector('[data-chip="'+ty+'"]');
+      if(chip){chip.className="chip"+(c===tt?" done":"");
+        chip.textContent=(c===tt?"✓ ":"")+({star:"⭐",gift:"🎁",bell:"🔔",dolphin:"🐬"})[ty]
+          +" "+L.acts.ispy.items[ty]+": "+c+"/"+tt}
+      var done=SPY.every(function(x,j){return x.type==="decoy"||spyFound[j]});
+      var m2=document.getElementById("spyMsg");m2.className="msg";
+      if(done){m2.textContent=L.acts.ispy.foundAll;confetti();speak(L.acts.ispy.foundAll)}
+      else m2.textContent=L.great;
+    }});
+  document.getElementById("spyReset").onclick=function(){stopSpeak();spyFound={};actIspy()};
+}
+
+/* ---------- 3. Maze ---------- */
+var MAZE=["S..#...#..","##.#.#.#.#",".....#...#",".###.###..",".#.....##.",".#.###...#","...#..##.#","##...#...G"];
+var mazePos={x:0,y:0},mazeWon=false;
+function mazeCell(x,y){if(y<0||y>=MAZE.length||x<0||x>=10)return"#";return MAZE[y][x]}
+function actMaze(){
+  var L=t(),cells="";
+  for(var y=0;y<MAZE.length;y++)for(var x=0;x<10;x++){
+    var c=MAZE[y][x],inner="",cls="cell";
+    if(c==="#"){cls+=" wall";inner="🌲"}
+    if(c==="G"){cls+=" goal";inner="🎄"}
+    if(mazePos.x===x&&mazePos.y===y)inner="🐬";
+    var label=inner==="🐬"?"Dash":c==="#"?"tree":c==="G"?"Christmas tree":"snow";
+    cells+='<button type="button" class="'+cls+'" data-x="'+x+'" data-y="'+y+'" aria-label="'+label+'">'+inner+'</button>';
+  }
+  stageBody.innerHTML='<div class="card">'+guideHTML("maze")
+   +'<div class="maze">'+cells+'</div>'
+   +'<div class="arrows"><button type="button" class="aUp" data-d="0,-1" aria-label="up">⬆️</button>'
+   +'<button type="button" class="aLeft" data-d="-1,0" aria-label="left">⬅️</button>'
+   +'<button type="button" class="aDown" data-d="0,1" aria-label="down">⬇️</button>'
+   +'<button type="button" class="aRight" data-d="1,0" aria-label="right">➡️</button></div>'
+   +'<div class="msg" id="mazeMsg">'+(mazeWon?L.acts.maze.win:"")+'</div>'
+   +'<div class="toolRow"><button class="toolBtn" id="mazeReset" type="button">'+L.reset+'</button></div></div>';
+  Array.prototype.forEach.call(stageBody.querySelectorAll("[data-d]"),function(b){
+    b.onclick=function(){var p=b.getAttribute("data-d").split(",");mazeMove(+p[0],+p[1])}});
+  Array.prototype.forEach.call(stageBody.querySelectorAll(".cell"),function(b){
+    b.onclick=function(){var dx=+b.getAttribute("data-x")-mazePos.x,dy=+b.getAttribute("data-y")-mazePos.y;
+      if(Math.abs(dx)+Math.abs(dy)===1)mazeMove(dx,dy)}});
+  document.getElementById("mazeReset").onclick=function(){stopSpeak();
+    mazePos={x:0,y:0};mazeWon=false;mazePaint();
+    var m=document.getElementById("mazeMsg");if(m){m.className="msg";m.textContent=""}};
+}
+function mazePaint(){
+  Array.prototype.forEach.call(stageBody.querySelectorAll(".cell"),function(b){
+    var x=+b.getAttribute("data-x"),y=+b.getAttribute("data-y"),c=MAZE[y][x];
+    var here=mazePos.x===x&&mazePos.y===y;
+    b.textContent=here?"🐬":c==="#"?"🌲":c==="G"?"🎄":"";
+    b.setAttribute("aria-label",here?"Dash":c==="#"?"tree":c==="G"?"Christmas tree":"snow");
+  });
+}
+function mazeMove(dx,dy){
+  if(mazeWon)return;
+  var nx=mazePos.x+dx,ny=mazePos.y+dy;
+  if(mazeCell(nx,ny)==="#"){var m=document.getElementById("mazeMsg");
+    if(m){m.textContent=t().acts.maze.bump;m.className="msg bad"}return}
+  mazePos={x:nx,y:ny};mazePaint();
+  var mm=document.getElementById("mazeMsg");
+  if(mm){mm.className="msg";mm.textContent=""}
+  if(mazeCell(nx,ny)==="G"){mazeWon=true;
+    if(mm)mm.textContent=t().acts.maze.win;
+    confetti();speak(t().acts.maze.win)}
+}
+function mazeKey(e){
+  var map={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
+  if(map[e.key]){e.preventDefault();mazeMove(map[e.key][0],map[e.key][1])}
+}
+
+/* ---------- 4. Pattern Jam ---------- */
+var PATTERNS=[
+ {seq:["⭐","🎄","⭐","🎄","⭐"],answer:"🎄",choices:["⭐","🎄","🎁"]},
+ {seq:["🔔","🔔","🎁","🔔","🔔"],answer:"🎁",choices:["🔔","⭐","🎁"]},
+ {seq:["❄️","⭐","❄️","⭐","❄️"],answer:"⭐",choices:["❄️","🎄","⭐"]},
+ {seq:["🎁","🎁","🔔","⭐","🎁","🎁","🔔"],answer:"⭐",choices:["🎁","⭐","🔔"]}
+];
+var patDone={};
+function actPattern(){
+  var L=t();
+  stageBody.innerHTML='<div class="card">'+guideHTML("pattern")
+   +PATTERNS.map(function(p,i){
+     return '<div class="patRow"><div class="patSeq" data-seq="'+i+'">'+p.seq.join(" ")+' <span style="color:#c8102e">?</span>'+(patDone[i]?" "+p.answer+" ✓":"")+'</div>'
+     +'<div class="patChoices">'+p.choices.map(function(c){
+        return '<button type="button" data-p="'+i+'" data-c="'+c+'" class="'+(patDone[i]&&c===p.answer?"right":"")+'" aria-label="'+c+'">'+c+'</button>'}).join("")+'</div></div>'}).join("")
+   +'<div class="msg" id="patMsg"></div>'
+   +'<div class="toolRow"><button class="toolBtn" id="patReset" type="button">'+L.reset+'</button></div></div>';
+  Array.prototype.forEach.call(stageBody.querySelectorAll("[data-p]"),function(b){
+    b.onclick=function(){
+      var i=+b.getAttribute("data-p"),c=b.getAttribute("data-c"),m=document.getElementById("patMsg");
+      if(patDone[i])return;
+      if(c===PATTERNS[i].answer){patDone[i]=true;b.classList.add("right");
+        var seqEl=stageBody.querySelector('[data-seq="'+i+'"]');
+        if(seqEl)seqEl.innerHTML=PATTERNS[i].seq.join(" ")
+          +' <span style="color:#c8102e">?</span> '+PATTERNS[i].answer+" ✓";
+        var m2=document.getElementById("patMsg");m2.className="msg";
+        if(Object.keys(patDone).length===PATTERNS.length){m2.textContent=L.youDidIt;confetti();speak(L.youDidIt)}
+        else m2.textContent=L.acts.pattern.right;
+      }else{b.classList.add("wrong");m.textContent=L.acts.pattern.wrong;m.className="msg bad"}
+    }});
+  document.getElementById("patReset").onclick=function(){stopSpeak();patDone={};actPattern()};
+}
+
+/* ---------- 5. Ornament Matchup (memory pairs) ---------- */
+var MEM_ICONS=["⭐","🔔","🎁","❄️"];
+var memDeck=null,memOpen=[],memMatched={},memGen=0;
+function newDeck(){var d=MEM_ICONS.concat(MEM_ICONS);
+  for(var i=d.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),tmp=d[i];d[i]=d[j];d[j]=tmp}
+  return d}
+function actOrnament(){
+  var L=t();
+  if(!memDeck)memDeck=newDeck();
+  var pairs=Object.keys(memMatched).length/2;
+  stageBody.innerHTML='<div class="card">'+guideHTML("ornament")
+   +'<div class="memGrid">'+memDeck.map(function(icon,i){
+      var open=memOpen.indexOf(i)>=0||memMatched[i];
+      return '<button type="button" class="memCard'+(memMatched[i]?" matched":open?" open":"")+'" data-i="'+i+'" aria-label="'+(open?icon:"ornament")+'">'+(open?icon:"🎄")+'</button>'}).join("")+'</div>'
+   +'<div class="msg" id="memMsg">'+L.acts.ornament.pairs(pairs,4)+'</div>'
+   +'<div class="toolRow"><button class="toolBtn" id="memReset" type="button">'+L.reset+'</button></div></div>';
+  Array.prototype.forEach.call(stageBody.querySelectorAll(".memCard"),function(b){
+    b.onclick=function(){
+      var i=+b.getAttribute("data-i");
+      if(memMatched[i]||memOpen.indexOf(i)>=0||memOpen.length>=2)return;
+      memOpen.push(i);actOrnament();
+      var nb=stageBody.querySelector('.memCard[data-i="'+i+'"]');if(nb)nb.focus();
+      if(memOpen.length===2){
+        var a=memOpen[0],c=memOpen[1],gen=memGen;
+        if(memDeck[a]===memDeck[c]){memMatched[a]=true;memMatched[c]=true;memOpen=[];
+          setTimeout(function(){if(gen!==memGen||currentAct!=="ornament")return;actOrnament();
+            if(Object.keys(memMatched).length===8){var m=document.getElementById("memMsg");
+              m.textContent=t().acts.ornament.win;confetti();speak(t().acts.ornament.win)}},350);
+        }else{setTimeout(function(){if(gen!==memGen||currentAct!=="ornament")return;
+          memOpen=[];actOrnament()},900)}
+      }
+    }});
+  document.getElementById("memReset").onclick=function(){stopSpeak();memGen++;memDeck=newDeck();memOpen=[];memMatched={};actOrnament()};
+}
+
+/* ---------- 6. Would You Rather ---------- */
+var wyrIdx=0,wyrPicked=null;
+function actWyr(){
+  var L=t(),qs=L.wyrQ;
+  if(wyrIdx>=qs.length){
+    stageBody.innerHTML='<div class="card">'+guideHTML("wyr")
+     +'<div class="storyScene">🎄🐬🎁</div><div class="wyrQ">'+L.acts.wyr.done+'</div>'
+     +'<div class="toolRow"><button class="toolBtn green" id="wyrAgain" type="button">↺ '+L.acts.wyr.again+'</button></div></div>';
+    document.getElementById("wyrAgain").onclick=function(){stopSpeak();wyrIdx=0;wyrPicked=null;stage.scrollTop=0;actWyr()};
+    return;
+  }
+  var q=qs[wyrIdx];
+  stageBody.innerHTML='<div class="progress">'+L.acts.wyr.of(wyrIdx+1,qs.length)+'</div>'
+   +'<div class="card">'+guideHTML("wyr")
+   +'<div class="wyrQ">'+q.q+'</div><div class="wyrGrid">'
+   +'<button type="button" class="wyrBtn'+(wyrPicked==="a"?" picked":"")+'" data-w="a" style="background:#c8102e"><span class="ic">'+q.a.icon+'</span>'+q.a.label+'</button>'
+   +'<button type="button" class="wyrBtn'+(wyrPicked==="b"?" picked":"")+'" data-w="b" style="background:#0b7a43"><span class="ic">'+q.b.icon+'</span>'+q.b.label+'</button>'
+   +'</div><div class="msg" id="wyrMsg">'+(wyrPicked?q.r:"")+'</div>'
+   +(wyrPicked?'<div class="toolRow"><button class="toolBtn green" id="wyrNext" type="button">'+L.next+'</button></div>':"")
+   +'</div>';
+  Array.prototype.forEach.call(stageBody.querySelectorAll("[data-w]"),function(b){
+    b.onclick=function(){wyrPicked=b.getAttribute("data-w");actWyr();speak(q.r);
+      var nbtn=document.getElementById("wyrNext");if(nbtn)nbtn.focus()}});
+  var nb=document.getElementById("wyrNext");
+  if(nb)nb.onclick=function(){stopSpeak();wyrIdx++;wyrPicked=null;stage.scrollTop=0;actWyr();
+    if(wyrIdx>=qs.length){confetti();speak(t().acts.wyr.done)}};
+}
+
+/* ---------- 7. Story with narrator ---------- */
+var storyIdx=0,storyReading=false;
+function actStory(){
+  var L=t(),pages=L.story,p=pages[storyIdx];
+  stageBody.innerHTML='<div class="card">'+guideHTML("story")
+   +'<div class="storyScene">'+p.icon+'</div>'
+   +'<div class="dolphinWrap" style="width:150px;margin:0 auto">'+dolphinSVG("bob")+'</div>'
+   +'<p class="storyText'+(storyReading?" reading":"")+'" id="storyText">'+p.text+'</p>'
+   +'<div class="progress" style="color:var(--deep);text-shadow:none">'+L.acts.story.storyPage(storyIdx+1,pages.length)+'</div>'
+   +(storyIdx===pages.length-1?'<div class="msg">'+L.acts.story.theEnd+'</div>':"")
+   +'<div class="toolRow">'
+   +'<button class="toolBtn gold" id="storyListen" type="button">'+L.acts.story.listenStory+'</button>'
+   +'<button class="toolBtn" id="storyPause" type="button">'+L.acts.story.pause+'</button>'
+   +'<button class="toolBtn" id="storyStop" type="button">'+L.acts.story.stop+'</button></div>'
+   +'<div class="toolRow">'
+   +'<button class="toolBtn" id="storyPrev" type="button" '+(storyIdx===0?"disabled style=opacity:.4":"")+'>'+L.back+'</button>'
+   +'<button class="toolBtn green" id="storyNext" type="button" '+(storyIdx===pages.length-1?"disabled style=opacity:.4":"")+'>'+L.next+'</button></div>'
+   +'</div>';
+  document.getElementById("storyListen").onclick=function(){readStoryFrom(storyIdx)};
+  document.getElementById("storyPause").onclick=function(e){
+    if(!("speechSynthesis" in window))return;
+    if(speechSynthesis.paused){speechSynthesis.resume();e.target.textContent=t().acts.story.pause}
+    else if(speechSynthesis.speaking){speechSynthesis.pause();e.target.textContent=t().acts.story.resume}};
+  document.getElementById("storyStop").onclick=function(){storyReading=false;stopSpeak();actStory()};
+  var pv=document.getElementById("storyPrev"),nx=document.getElementById("storyNext");
+  pv.onclick=function(){if(storyIdx>0){storyIdx--;storyReading=false;stopSpeak();stage.scrollTop=0;actStory();
+    document.getElementById("storyPrev").focus()}};
+  nx.onclick=function(){if(storyIdx<pages.length-1){storyIdx++;storyReading=false;stopSpeak();stage.scrollTop=0;actStory();
+    document.getElementById("storyNext").focus()}};
+}
+function readStoryFrom(i){
+  var pages=t().story;
+  if(i>=pages.length){storyReading=false;confetti();actStory();return}
+  storyIdx=i;
+  if(!("speechSynthesis" in window)){storyReading=false;actStory();return}
+  storyReading=true;actStory();
+  speak(pages[i].text,
+    function(){if(storyReading&&currentAct==="story")readStoryFrom(i+1)},
+    function(){storyReading=false;if(currentAct==="story")actStory()});
+}
+
+/* ---------- Init ---------- */
+setLang("en");
+</script>
+</body>
+</html>
